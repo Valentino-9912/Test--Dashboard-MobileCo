@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!--  LOGIN  -->
+<section id="login-screen" class="login-screen">
+  <div class="login-box">
+
+    <!--  Banner Kiri -->
+    <div class="login-left">
+      <h1>Welcome to Event Dashboard</h1>
+      <p>
+        Solusi mudah untuk mengelola event, memantau peserta, 
+        dan melihat transaksi dari aplikasi mobile. Semuanya dirancang 
+        untuk membantu Anda bekerja lebih cepat dan lebih efisien.
+      </p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-right">
+      <h3>User Login</h3>
+
+      <form id="loginForm">
+        <input class="input" type="email" id="email" placeholder="nama@domain" required />
+        <input class="input" type="password" id="password" placeholder="password" required />
+
+        <div class="login-extra">
+          <label><input type="checkbox"/> Remember</label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn-main" type="submit">Login</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!--  APP  -->
+<section id="app" class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+  <div class="brand">EventLab</div>
+
+  <!-- card menu utama -->
+  <div class="side-card">
+    <button class="side-item" data-view="dashboard">
+      <span class="side-left">
+        <span class="side-icon">▦</span>
+        <span>Dashboard</span>
+      </span>
+      <span class="side-arrow">›</span>
+    </button>
+
+    <button class="side-item" data-view="event-list">
+      <span class="side-left">
+        <span class="side-icon">📄</span>
+        <span>Daftar Event</span>
+      </span>
+      <span class="side-arrow">›</span>
+    </button>
+
+    <button class="side-item" data-view="event-transaction">
+      <span class="side-left">
+        <span class="side-icon">💳</span>
+        <span>Transaksi Event</span>
+      </span>
+      <span class="side-arrow">›</span>
+    </button>
+  </div>
+
+  <!-- card khusus logout -->
+  <div class="side-card">
+    <button class="side-item side-logout" id="logoutBtn">
+      <span class="side-left">
+        <span class="side-icon">⟲</span>
+        <span>Logout</span>
+      </span>
+      <span class="side-arrow">›</span>
+    </button>
+  </div>
+</aside>
+
+
+  <!-- Content -->
+  <main class="content">
+
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="view active">
+  <h2>Dashboard</h2>
+
+  <!-- 4 KPI dengan circle -->
+  <div class="grid4">
+
+    <div class="card center">
+      <div class="circle" style="--val:260deg"></div>
+      <h4 class="kpi-title">Registrasi hari ini</h4>
+      <p class="kpi-number">260</p>
+      <p class="muted">User daftar</p>
+    </div>
+
+    <div class="card center">
+      <div class="circle" style="--val:210deg"></div>
+      <h4 class="kpi-title">Tiket terjual</h4>
+      <p class="kpi-number">84%</p>
+      <p class="muted">842 tiket</p>
+    </div>
+
+    <div class="card center">
+      <div class="circle" style="--val:180deg"></div>
+      <h4 class="kpi-title">Revenue</h4>
+      <p class="kpi-number">58%</p>
+      <p class="muted">Rp 128jt (bulan ini)</p>
+    </div>
+
+    <div class="card center">
+      <div class="circle" style="--val:300deg"></div>
+      <h4 class="kpi-title">Konversi</h4>
+      <p class="kpi-number">4.9%</p>
+      <p class="muted">Website → daftar</p>
+    </div>
+
+  </div>
+
+  <!-- 2 card di bawah: snapshot & aktivitas -->
+  <div class="card-row">
+
+    <div class="card">
+      <h4 class="card-title-sm">Snapshot Event Aktif</h4>
+
+      <div class="line-row">
+        <span class="muted">Event aktif</span>
+        <span>12</span>
+      </div>
+      <div class="line-row">
+        <span class="muted">Event akan datang (7 hari)</span>
+        <span>4</span>
+      </div>
+      <div class="line-row">
+        <span class="muted">Event penuh</span>
+        <span>3</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="card-title-sm">Aktivitas Terakhir</h4>
+
+      <ul class="activity-list">
+        <li>+2 tiket • Frontend Meetup</li>
+        <li>+1 tiket • Product Launching</li>
+        <li>Refund • Design Sprint 101</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+    <!-- EVENT LIST -->
+    <div id="view-event-list" class="view">
+      <h2>Daftar Event</h2>
+
+      <form class="event-form">
+        <input id="eventName" class="input" placeholder="Nama Event" />
+        <input id="eventDate" class="input" type="date" />
+        <input id="eventLocation" class="input" placeholder="Lokasi" />
+        <select id="eventStatus" class="input">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+          <option value="archived">Archived</option>
+        </select>
+
+        <button id="saveEvent" class="btn-main">Simpan</button>
+      </form>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th><th>Nama</th><th>Tanggal</th><th>Lokasi</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="eventTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- EVENT TRANSACTION -->
+    <div id="view-event-transaction" class="view">
+      <h2>Transaksi Event</h2>
+
+      <input id="transactionSearch" class="input" placeholder="Cari user / event..." />
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th><th>User</th><th>Event</th><th>Tanggal</th><th>Metode</th><th>Status</th><th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="transactionTableBody"></tbody>
+      </table>
+    </div>
+
+  </main>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
